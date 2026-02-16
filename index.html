@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALORANT FREE ELITE - Public Internal Beta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050507;
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .valorant-font { font-weight: 900; letter-spacing: -0.05em; }
+        
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glow-button {
+            transition: 0.3s;
+            background: #ff4655;
+            box-shadow: 0 0 25px rgba(255, 70, 85, 0.4);
+            border-radius: 4px;
+        }
+
+        .status-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 10px #4ade80;
+            display: inline-block;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        /* Превью Меню */
+        .cheat-menu-preview {
+            background: #111114;
+            border: 2px solid #ff4655;
+            width: 320px;
+            padding: 20px;
+            font-size: 13px;
+            box-shadow: 0 0 50px rgba(255, 70, 85, 0.15);
+        }
+
+        /* Эффекты Хаоса */
+        .hard-glitch { animation: shake 0.05s infinite; cursor: none !important; }
+        @keyframes shake {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            50% { transform: translate(-2px, 2px) rotate(-1deg); }
+            100% { transform: translate(1px, -2px) rotate(1deg); }
+        }
+
+        .matrix-text {
+            font-family: 'Courier New', Courier, monospace;
+            color: #ff4655; font-weight: bold; position: fixed;
+            z-index: 9999; pointer-events: none; text-shadow: 0 0 10px #f00;
+        }
+
+        .fake-error {
+            position: fixed; background: #dfdfdf; border: 2px solid #000;
+            box-shadow: 5px 5px 0px #888; color: #000; padding: 10px;
+            font-family: "Tahoma", sans-serif; z-index: 10000; width: 300px;
+        }
+
+        .fake-error-header {
+            background: #000080; color: white; padding: 2px 5px;
+            display: flex; justify-content: space-between; font-weight: bold;
+        }
+
+        .red-flash { animation: flash-red 0.15s infinite; }
+        @keyframes flash-red {
+            0%, 100% { background: transparent; }
+            50% { background: rgba(255, 0, 0, 0.3); }
+        }
+
+        #bsod {
+            position: fixed; inset: 0; background: #0000aa; color: white;
+            padding: 10% 15%; font-family: 'Lucida Console', monospace;
+            display: none; z-index: 20000; line-height: 1.5;
+        }
+
+        .noise-overlay {
+            position: fixed; inset: 0; background: url('https://upload.wikimedia.org/wikipedia/commons/7/76/White-noise-mv2-100x100.png');
+            opacity: 0.08; z-index: 9998; pointer-events: none; display: none;
+        }
+    </style>
+</head>
+<body id="body">
+
+    <div id="noise" class="noise-overlay"></div>
+    <div id="bsod">
+        <p class="text-7xl mb-12">:(</p>
+        <p class="text-2xl mb-8">На вашем ПК возникла проблема, и его необходимо перезагрузить. Мы лишь собираем некоторые сведения об ошибке, а затем будет выполнена перезагрузка.</p>
+        <p class="text-xl mb-12">15% завершено</p>
+        <div class="flex gap-8 items-start">
+            <div class="w-32 h-32 bg-white"></div>
+            <div>
+                <p>Дополнительные сведения об этой проблеме и способах ее решения можно найти на странице https://www.windows.com/stopcode</p>
+                <p class="mt-4">При обращении в службу поддержки предоставьте следующие данные:</p>
+                <p>Код остановки: <span class="font-bold">CRITICAL_PROCESS_DIED</span></p>
+                <p>Что вызвало проблему: <span class="font-bold">vanguard_kernel_exploit.sys</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Навигация -->
+    <nav class="sticky top-0 z-50 bg-[#050507]/90 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="text-2xl valorant-font tracking-tighter">
+                VALORANT<span class="text-[#ff4655]">ELITE</span>
+            </div>
+            <div class="hidden md:flex space-x-10 items-center text-xs font-bold uppercase tracking-[0.2em] text-gray-400">
+                <a href="#how-it-works" class="hover:text-[#ff4655] transition">Как это работает</a>
+                <a href="#features" class="hover:text-[#ff4655] transition">Функции</a>
+                <a href="#faq" class="hover:text-[#ff4655] transition">FAQ</a>
+                <a href="#loader-box" class="glow-button text-white px-8 py-3 rounded text-[10px]">Скачать бесплатно</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главный экран -->
+    <header class="relative pt-24 pb-32 px-6 text-center overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-[#ff4655]/5 blur-[150px] rounded-full -z-10"></div>
+        
+        <div class="inline-flex items-center px-4 py-2 bg-white/5 rounded-full border border-white/10 mb-10">
+            <span class="status-dot"></span>
+            <span class="text-[10px] uppercase font-black tracking-[0.2em] text-green-400">Status: Undetected (Patch 8.02)</span>
+        </div>
+
+        <h1 class="text-7xl md:text-9xl valorant-font mb-8 uppercase leading-tight">
+            ТВОЙ ПУТЬ К <br> <span class="text-[#ff4655]">RADIANT</span>
+        </h1>
+        <p class="text-gray-400 text-xl max-w-3xl mx-auto mb-16 leading-relaxed">
+            Первый в мире публичный Internal чит, использующий гипервизор для полного скрытия памяти от Vanguard. 
+            Никаких банов по HWID. Никаких детектов.
+        </p>
+        
+        <!-- Загрузчик -->
+        <div id="loader-box" class="max-w-2xl mx-auto glass-card p-12 rounded-[2rem] relative border-white/10">
+            <div id="ready">
+                <div class="flex flex-col md:flex-row gap-6 mb-10">
+                    <div class="flex-1 p-6 bg-white/5 rounded-xl border border-white/5 text-left">
+                        <div class="text-[10px] text-gray-500 uppercase font-black mb-2">Версия ПО</div>
+                        <div class="text-lg font-bold italic">ELITE_BETA_PUBLIC_5.0.exe</div>
+                    </div>
+                    <div class="flex-1 p-6 bg-white/5 rounded-xl border border-white/5 text-left">
+                        <div class="text-[10px] text-gray-500 uppercase font-black mb-2">Лицензия</div>
+                        <div class="text-lg font-bold text-green-500 uppercase">Бесплатно</div>
+                    </div>
+                </div>
+                <button id="start-btn" class="glow-button w-full py-8 rounded-xl font-black text-3xl uppercase tracking-tighter hover:scale-[1.02] active:scale-[0.98]">
+                    Получить доступ
+                </button>
+            </div>
+
+            <div id="loading" class="hidden py-4">
+                <div class="flex justify-between mb-6 text-xs font-black uppercase tracking-widest text-[#ff4655]">
+                    <span id="log">Запуск протокола...</span>
+                    <span id="perc">0%</span>
+                </div>
+                <div class="w-full bg-white/5 h-4 rounded-full overflow-hidden border border-white/5">
+                    <div id="bar" class="bg-[#ff4655] h-full w-0 shadow-[0_0_20px_#ff4655]"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Секция: Как это работает -->
+    <section id="how-it-works" class="py-32 bg-white/[0.02] border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div>
+                    <h2 class="text-5xl valorant-font mb-10 uppercase italic">Как это <span class="text-[#ff4655]">работает?</span></h2>
+                    <div class="space-y-8">
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-lg bg-[#ff4655]/10 flex items-center justify-center text-[#ff4655] font-black shrink-0 border border-[#ff4655]/20">01</div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 uppercase italic">Kernel-Level Driver</h4>
+                                <p class="text-gray-400 leading-relaxed">Наш драйвер загружается до старта системы (UEFI), подменяя таблицы дескрипторов. Vanguard видит чистую систему.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-lg bg-[#ff4655]/10 flex items-center justify-center text-[#ff4655] font-black shrink-0 border border-[#ff4655]/20">02</div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 uppercase italic">Hypervisor Stealth</h4>
+                                <p class="text-gray-400 leading-relaxed">Использование технологий виртуализации позволяет нам читать память игры, не оставляя следов в адресном пространстве процесса.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-lg bg-[#ff4655]/10 flex items-center justify-center text-[#ff4655] font-black shrink-0 border border-[#ff4655]/20">03</div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 uppercase italic">Mouse Emulation</h4>
+                                <p class="text-gray-400 leading-relaxed">Аимбот не перехватывает ввод, а эмулирует USB-устройство на аппаратном уровне. Твоя стрельба выглядит на 100% натурально.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -inset-10 bg-[#ff4655]/20 blur-[100px] rounded-full"></div>
+                    <!-- Визуальное Меню -->
+                    <div class="cheat-menu-preview glass-card rounded-xl mx-auto relative z-10 border-[#ff4655]/50 scale-110">
+                        <div class="flex justify-between items-center mb-6 pb-2 border-b border-white/10">
+                            <span class="font-black italic">ELITE BETA v5.0</span>
+                            <span class="text-[10px] text-gray-500">BETA-BUILD</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300">Aimbot Master</span>
+                                <div class="w-8 h-4 bg-green-500 rounded-full flex items-center px-1"><div class="w-2 h-2 bg-white rounded-full ml-auto"></div></div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-[10px] text-gray-500 font-bold uppercase"><span>Smoothness</span><span>8.5</span></div>
+                                <div class="w-full bg-white/10 h-1 rounded-full"><div class="bg-[#ff4655] w-[85%] h-full rounded-full"></div></div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300">ESP Box 2D</span>
+                                <div class="w-8 h-4 bg-green-500 rounded-full flex items-center px-1"><div class="w-2 h-2 bg-white rounded-full ml-auto"></div></div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300">Skeleton ESP</span>
+                                <div class="w-8 h-4 bg-white/10 rounded-full flex items-center px-1"><div class="w-2 h-2 bg-white rounded-full"></div></div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300">Stream Proof</span>
+                                <div class="w-8 h-4 bg-green-500 rounded-full flex items-center px-1"><div class="w-2 h-2 bg-white rounded-full ml-auto"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция: Почему тебя не забанят -->
+    <section class="py-32 max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-5xl valorant-font mb-20 uppercase italic">Почему тебя <span class="text-[#ff4655]">не забанят?</span></h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card p-10 rounded-3xl border-green-500/20">
+                <div class="text-5xl mb-6">🛡️</div>
+                <h3 class="text-xl font-bold mb-4 uppercase italic">HWID Spoofer</h3>
+                <p class="text-gray-500 text-sm">Встроенный спуфер меняет серийные номера дисков и материнской платы при каждом запуске.</p>
+            </div>
+            <div class="glass-card p-10 rounded-3xl border-[#ff4655]/20">
+                <div class="text-5xl mb-6">👁️</div>
+                <h3 class="text-xl font-bold mb-4 uppercase italic">External UI</h3>
+                <p class="text-gray-500 text-sm">Оверлей рисуется через внешнее окно, которое не видит античит и программы для записи видео.</p>
+            </div>
+            <div class="glass-card p-10 rounded-3xl border-blue-500/20">
+                <div class="text-5xl mb-6">📡</div>
+                <h3 class="text-xl font-bold mb-4 uppercase italic">Cloud Config</h3>
+                <p class="text-gray-500 text-sm">Все настройки хранятся на сервере. Чит не создает локальных файлов, которые может найти Vanguard.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Пранк Модалка -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/98 flex items-center justify-center z-[5000] hidden px-6">
+        <div id="modal-window" class="bg-[#0a0a0c] p-12 rounded-[2.5rem] border border-white/10 max-w-md w-full text-center shadow-[0_0_100px_rgba(255,70,85,0.1)]">
+            <div id="modal-icon" class="w-24 h-24 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-8 text-green-500 text-5xl">✓</div>
+            <h3 id="modal-title" class="text-4xl valorant-font mb-4 uppercase italic tracking-tighter">ДОСТУП ОТКРЫТ</h3>
+            <p id="modal-desc" class="text-gray-400 mb-10 text-sm leading-relaxed">
+                Твой персональный билд скомпилирован. <br> Нажми кнопку ниже для <b>инъекции драйвера</b> и запуска игры.
+            </p>
+            <button id="final-btn" class="block w-full bg-white text-black py-6 rounded-xl font-black uppercase text-xl hover:bg-gray-200 transition">
+                ЗАПУСТИТЬ ЧИТ
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('start-btn');
+        const finalBtn = document.getElementById('final-btn');
+        const modal = document.getElementById('modal-overlay');
+        const bar = document.getElementById('bar');
+        const perc = document.getElementById('perc');
+        const log = document.getElementById('log');
+        const noise = document.getElementById('noise');
+        const body = document.getElementById('body');
+
+        let isChaos = false;
+
+        const logMessages = [
+            "Подключение к Cloud-серверу...",
+            "Загрузка Kernel-драйвера...",
+            "Обход Vanguard Ring-0...",
+            "Очистка следов лоадера...",
+            "Шифрование трафика...",
+            "Финальная сборка билда..."
+        ];
+
+        startBtn.onclick = () => {
+            document.getElementById('loading').classList.remove('hidden');
+            startBtn.parentElement.classList.add('hidden');
+            let p = 0;
+            const t = setInterval(() => {
+                p += Math.random() * 3;
+                if (p >= 100) {
+                    p = 100; clearInterval(t);
+                    setTimeout(() => modal.classList.remove('hidden'), 800);
+                }
+                bar.style.width = p + '%';
+                perc.innerText = Math.floor(p) + '%';
+                const msgIdx = Math.floor((p/100) * logMessages.length);
+                if(logMessages[msgIdx]) log.innerText = logMessages[msgIdx];
+            }, 80);
+        };
+
+        finalBtn.onclick = () => {
+            isChaos = true;
+            body.classList.add('hard-glitch', 'red-flash');
+            noise.style.display = 'block';
+
+            // Эффект захвата мыши
+            try { body.requestPointerLock(); } catch(e) {}
+
+            // Попытка сброса мыши в угол
+            window.addEventListener('mousemove', (e) => {
+                if (isChaos) {
+                    // В современных браузерах нельзя программно двигать мышь пользователя, 
+                    // поэтому мы используем Pointer Lock и "тряску" через CSS
+                }
+            });
+
+            setTimeout(() => {
+                document.getElementById('modal-icon').innerHTML = "⚠";
+                document.getElementById('modal-icon').className = "w-24 h-24 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-8 text-white text-4xl animate-ping";
+                document.getElementById('modal-title').innerText = "SYSTEM INFECTION!";
+                document.getElementById('modal-title').style.color = "#f00";
+                document.getElementById('modal-desc').innerHTML = "<b>КРИТИЧЕСКАЯ ОШИБКА:</b> Файловая система C: заблокирована. Ваши пароли отправлены администратору. Не выключайте питание!";
+                finalBtn.style.display = 'none';
+            }, 1200);
+
+            // Создание ошибок
+            setInterval(() => {
+                if(isChaos) createError();
+            }, 400);
+
+            // Матрица текста
+            setInterval(() => {
+                const t = document.createElement('div');
+                t.className = 'matrix-text';
+                const m = ["TRASH USER", "ACCESS DENIED", "FORMATTING C:", "STEALING DATA", "BYE BYE PC", "0x000000FF", "VANGUARD CAUGHT YOU"];
+                t.innerText = m[Math.floor(Math.random()*m.length)];
+                t.style.left = Math.random()*90 + "vw";
+                t.style.top = Math.random()*90 + "vh";
+                t.style.fontSize = Math.random()*60 + 20 + "px";
+                document.body.appendChild(t);
+                if(document.body.children.length > 50) document.body.removeChild(document.body.children[10]);
+            }, 150);
+
+            // Финальный BSOD через 12 секунд
+            setTimeout(() => {
+                document.getElementById('bsod').style.display = 'block';
+                document.exitPointerLock();
+            }, 12000);
+        };
+
+        function createError() {
+            const err = document.createElement('div');
+            err.className = 'fake-error shadow-2xl';
+            err.style.left = Math.random() * (window.innerWidth - 300) + 'px';
+            err.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+            err.innerHTML = `
+                <div class="fake-error-header"><span>System Security Alert</span><span>X</span></div>
+                <div class="p-5 flex items-start gap-4">
+                    <div class="bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">!</div>
+                    <div>
+                        <p class="font-bold text-sm">Threat Detected!</p>
+                        <p class="text-xs">Trojan.Win32.RiotVanguard.Hack</p>
+                    </div>
+                </div>
+                <button class="bg-[#dfdfdf] border border-black px-6 py-1 mx-auto block mb-2 text-xs active:bg-gray-400" onclick="this.parentElement.remove()">Cancel</button>
+            `;
+            document.body.appendChild(err);
+        }
+    </script>
+</body>
+</html>
