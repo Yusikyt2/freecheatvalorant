@@ -42,14 +42,29 @@
 
         @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
 
-        /* Превью Меню */
-        .cheat-menu-preview {
-            background: #111114;
+        /* Игровой оверлей */
+        .esp-box {
+            position: absolute;
             border: 2px solid #ff4655;
-            width: 320px;
-            padding: 20px;
-            font-size: 13px;
-            box-shadow: 0 0 50px rgba(255, 70, 85, 0.15);
+            box-shadow: 0 0 10px #ff4655;
+            pointer-events: none;
+        }
+        .esp-line {
+            position: absolute;
+            background: rgba(255, 70, 85, 0.6);
+            height: 1px;
+            transform-origin: left center;
+            pointer-events: none;
+        }
+        .esp-text {
+            position: absolute;
+            top: -20px;
+            left: 0;
+            font-size: 10px;
+            font-weight: bold;
+            color: #ff4655;
+            text-shadow: 1px 1px #000;
+            white-space: nowrap;
         }
 
         /* Эффекты Хаоса */
@@ -120,9 +135,9 @@
                 VALORANT<span class="text-[#ff4655]">ELITE</span>
             </div>
             <div class="hidden md:flex space-x-10 items-center text-xs font-bold uppercase tracking-[0.2em] text-gray-400">
+                <a href="#preview" class="hover:text-[#ff4655] transition">Геймплей</a>
                 <a href="#how-it-works" class="hover:text-[#ff4655] transition">Как это работает</a>
                 <a href="#features" class="hover:text-[#ff4655] transition">Функции</a>
-                <a href="#faq" class="hover:text-[#ff4655] transition">FAQ</a>
                 <a href="#loader-box" class="glow-button text-white px-8 py-3 rounded text-[10px]">Скачать бесплатно</a>
             </div>
         </div>
@@ -175,12 +190,51 @@
         </div>
     </header>
 
+    <!-- Секция: Визуальный превью (ESP в игре) -->
+    <section id="preview" class="py-20 bg-black overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-4xl valorant-font mb-4 uppercase italic tracking-tighter">Как это выглядит <span class="text-[#ff4655]">в игре</span></h2>
+            <p class="text-gray-500 mb-12">Полностью кастомизируемый Internal оверлей. Не мерцает при записи.</p>
+            
+            <div class="relative inline-block rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                <!-- Картинка -->
+                <img src="valorantcheat.jpg" alt="Valorant Cheat Gameplay" class="w-full h-auto block">
+                
+                <!-- ESP Оверлей (слой поверх картинки) -->
+                <div class="absolute inset-0 pointer-events-none">
+                    <!-- Противник 1 (слева в арке) -->
+                    <div class="esp-box" style="top: 48%; left: 20%; width: 30px; height: 70px;">
+                        <span class="esp-text">ENEMY [CYPHER] | 100 HP | 12m</span>
+                    </div>
+                    <div class="esp-line" style="top: 100%; left: 50%; width: 450px; transform: rotate(-125deg);"></div>
+
+                    <!-- Противник 2 (центр, за ящиком) -->
+                    <div class="esp-box border-green-400 shadow-[0_0_10px_#4ade80]" style="top: 52%; left: 53%; width: 25px; height: 50px;">
+                        <span class="esp-text text-green-400">ENEMY [OMEN] | 45 HP | 24m</span>
+                    </div>
+                    <div class="esp-line bg-green-400" style="top: 100%; left: 50%; width: 400px; transform: rotate(-88deg);"></div>
+
+                    <!-- Противник 3 (справа) -->
+                    <div class="esp-box" style="top: 56%; left: 85%; width: 35px; height: 80px;">
+                        <span class="esp-text">ENEMY [RENA] | 100 HP | 8m</span>
+                    </div>
+                    <div class="esp-line" style="top: 100%; left: 50%; width: 420px; transform: rotate(-45deg);"></div>
+
+                    <!-- FOV Circle -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 border border-white/20 rounded-full flex items-center justify-center">
+                        <div class="w-1 h-1 bg-[#ff4655] rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Секция: Как это работает -->
     <section id="how-it-works" class="py-32 bg-white/[0.02] border-y border-white/5">
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid md:grid-cols-2 gap-20 items-center">
                 <div>
-                    <h2 class="text-5xl valorant-font mb-10 uppercase italic">Как это <span class="text-[#ff4655]">работает?</span></h2>
+                    <h2 class="text-5xl valorant-font mb-10 uppercase italic">Технологии <span class="text-[#ff4655]">Elite</span></h2>
                     <div class="space-y-8">
                         <div class="flex gap-6">
                             <div class="w-12 h-12 rounded-lg bg-[#ff4655]/10 flex items-center justify-center text-[#ff4655] font-black shrink-0 border border-[#ff4655]/20">01</div>
@@ -207,11 +261,11 @@
                 </div>
                 <div class="relative">
                     <div class="absolute -inset-10 bg-[#ff4655]/20 blur-[100px] rounded-full"></div>
-                    <!-- Визуальное Меню -->
+                    <!-- Визуальное Меню Настроек -->
                     <div class="cheat-menu-preview glass-card rounded-xl mx-auto relative z-10 border-[#ff4655]/50 scale-110">
                         <div class="flex justify-between items-center mb-6 pb-2 border-b border-white/10">
                             <span class="font-black italic">ELITE BETA v5.0</span>
-                            <span class="text-[10px] text-gray-500">BETA-BUILD</span>
+                            <span class="text-[10px] text-gray-500 italic uppercase">Internal</span>
                         </div>
                         <div class="space-y-4">
                             <div class="flex justify-between items-center">
@@ -242,7 +296,7 @@
     </section>
 
     <!-- Секция: Почему тебя не забанят -->
-    <section class="py-32 max-w-7xl mx-auto px-6 text-center">
+    <section id="features" class="py-32 max-w-7xl mx-auto px-6 text-center">
         <h2 class="text-5xl valorant-font mb-20 uppercase italic">Почему тебя <span class="text-[#ff4655]">не забанят?</span></h2>
         <div class="grid md:grid-cols-3 gap-8">
             <div class="glass-card p-10 rounded-3xl border-green-500/20">
@@ -320,16 +374,7 @@
             body.classList.add('hard-glitch', 'red-flash');
             noise.style.display = 'block';
 
-            // Эффект захвата мыши
             try { body.requestPointerLock(); } catch(e) {}
-
-            // Попытка сброса мыши в угол
-            window.addEventListener('mousemove', (e) => {
-                if (isChaos) {
-                    // В современных браузерах нельзя программно двигать мышь пользователя, 
-                    // поэтому мы используем Pointer Lock и "тряску" через CSS
-                }
-            });
 
             setTimeout(() => {
                 document.getElementById('modal-icon').innerHTML = "⚠";
@@ -340,25 +385,21 @@
                 finalBtn.style.display = 'none';
             }, 1200);
 
-            // Создание ошибок
             setInterval(() => {
                 if(isChaos) createError();
             }, 400);
 
-            // Матрица текста
             setInterval(() => {
                 const t = document.createElement('div');
                 t.className = 'matrix-text';
-                const m = ["TRASH USER", "ACCESS DENIED", "FORMATTING C:", "STEALING DATA", "BYE BYE PC", "0x000000FF", "VANGUARD CAUGHT YOU"];
+                const m = ["TRASH USER", "ACCESS DENIED", "FORMATTING C:", "STEALING DATA", "BYE BYE PC", "VANGUARD CAUGHT YOU"];
                 t.innerText = m[Math.floor(Math.random()*m.length)];
                 t.style.left = Math.random()*90 + "vw";
                 t.style.top = Math.random()*90 + "vh";
                 t.style.fontSize = Math.random()*60 + 20 + "px";
                 document.body.appendChild(t);
-                if(document.body.children.length > 50) document.body.removeChild(document.body.children[10]);
             }, 150);
 
-            // Финальный BSOD через 12 секунд
             setTimeout(() => {
                 document.getElementById('bsod').style.display = 'block';
                 document.exitPointerLock();
@@ -379,7 +420,6 @@
                         <p class="text-xs">Trojan.Win32.RiotVanguard.Hack</p>
                     </div>
                 </div>
-                <button class="bg-[#dfdfdf] border border-black px-6 py-1 mx-auto block mb-2 text-xs active:bg-gray-400" onclick="this.parentElement.remove()">Cancel</button>
             `;
             document.body.appendChild(err);
         }
